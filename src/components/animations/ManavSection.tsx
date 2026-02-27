@@ -1,7 +1,57 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Download, PlayCircle, BookOpen } from "lucide-react";
+
+function FlipCard({ l, i }: { l: any, i: number }) {
+    const [isFlipped, setIsFlipped] = useState(false);
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, rotateY: -30, z: -100 }}
+            whileInView={{ opacity: 1, rotateY: 0, z: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, delay: i * 0.1, type: "spring", bounce: 0.4 }}
+            className="group h-[320px] w-full [perspective:1000px] cursor-pointer"
+            onClick={() => setIsFlipped(!isFlipped)}
+        >
+            <div className={`relative w-full h-full text-center transition-transform duration-700 [transform-style:preserve-3d] md:group-hover:[transform:rotateY(180deg)] ${isFlipped ? "[transform:rotateY(180deg)]" : ""}`}>
+
+                {/* Front Face */}
+                <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] bg-white/[0.02] backdrop-blur-md border border-white/5 border-t-[3px] ${l.border} rounded-xl flex flex-col items-center justify-center p-4 sm:p-6 shadow-xl`}>
+                    <div className="flex-1 flex flex-col items-center justify-center">
+                        <span className={`text-6xl sm:text-7xl font-black font-bebas leading-none ${l.text} drop-shadow-md mb-2 sm:mb-4`}>
+                            {l.letter}
+                        </span>
+                        <h3 className={`font-serif text-lg font-bold ${l.text} mb-2`}>{l.word}</h3>
+                        <p className="text-[10px] tracking-widest uppercase text-white/40 leading-relaxed font-semibold">
+                            Core Principle {i + 1}
+                        </p>
+                    </div>
+                    <div className="flex items-center gap-2 mt-auto text-[9px] tracking-[0.2em] uppercase text-white/30 group-hover:text-white/60 transition-colors">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-white/60"></span>
+                        Tap to read
+                    </div>
+                </div>
+
+                {/* Back Face */}
+                <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[#0C0D0F]/90 backdrop-blur-2xl border border-white/10 border-t-[3px] ${l.border} rounded-xl flex flex-col items-start justify-center p-6 shadow-[0_20px_40px_rgba(0,0,0,0.6)] text-left`}>
+                    <h4 className={`font-serif text-xl font-bold ${l.text} mb-4`}>{l.title}</h4>
+                    <p className="text-xs text-white/70 leading-relaxed mb-6 font-medium">
+                        {l.desc}
+                    </p>
+                    <div className={`mt-auto w-full p-3 bg-white/5 border-l-2 ${l.border} rounded-r-md`}>
+                        <p className={`text-[10px] leading-relaxed italic ${l.text} opacity-90`}>
+                            {l.example}
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </motion.div>
+    );
+}
 
 export function ManavSection() {
     const letters = [
@@ -115,48 +165,7 @@ export function ManavSection() {
                 {/* 3D Flip Cards Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 w-full [perspective:1000px] mb-24">
                     {letters.map((l, i) => (
-                        <motion.div
-                            key={l.id}
-                            initial={{ opacity: 0, rotateY: -30, z: -100 }}
-                            whileInView={{ opacity: 1, rotateY: 0, z: 0 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                            transition={{ duration: 0.8, delay: i * 0.1, type: "spring", bounce: 0.4 }}
-                            className="group h-[320px] w-full [perspective:1000px] cursor-pointer"
-                        >
-                            <div className="relative w-full h-full text-center transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
-
-                                {/* Front Face */}
-                                <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] bg-white/[0.02] backdrop-blur-md border border-white/5 border-t-[3px] ${l.border} rounded-xl flex flex-col items-center justify-center p-4 sm:p-6 shadow-xl`}>
-                                    <div className="flex-1 flex flex-col items-center justify-center">
-                                        <span className={`text-6xl sm:text-7xl font-black font-bebas leading-none ${l.text} drop-shadow-md mb-2 sm:mb-4`}>
-                                            {l.letter}
-                                        </span>
-                                        <h3 className={`font-serif text-lg font-bold ${l.text} mb-2`}>{l.word}</h3>
-                                        <p className="text-[10px] tracking-widest uppercase text-white/40 leading-relaxed font-semibold">
-                                            Core Principle {i + 1}
-                                        </p>
-                                    </div>
-                                    <div className="flex items-center gap-2 mt-auto text-[9px] tracking-[0.2em] uppercase text-white/30 group-hover:text-white/60 transition-colors">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-white/60"></span>
-                                        Flip to read
-                                    </div>
-                                </div>
-
-                                {/* Back Face */}
-                                <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[#0C0D0F]/90 backdrop-blur-2xl border border-white/10 border-t-[3px] ${l.border} rounded-xl flex flex-col items-start justify-center p-6 shadow-[0_20px_40px_rgba(0,0,0,0.6)] text-left`}>
-                                    <h4 className={`font-serif text-xl font-bold ${l.text} mb-4`}>{l.title}</h4>
-                                    <p className="text-xs text-white/70 leading-relaxed mb-6 font-medium">
-                                        {l.desc}
-                                    </p>
-                                    <div className={`mt-auto w-full p-3 bg-white/5 border-l-2 ${l.border} rounded-r-md`}>
-                                        <p className={`text-[10px] leading-relaxed italic ${l.text} opacity-90`}>
-                                            {l.example}
-                                        </p>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </motion.div>
+                        <FlipCard key={l.id} l={l} i={i} />
                     ))}
                 </div>
 
